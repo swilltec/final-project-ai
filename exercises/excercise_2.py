@@ -12,7 +12,7 @@ PROMPTS = {
 
 
 def main() -> None:
-    """Ask a local Ollama model the three prompts and save its responses."""
+    # Ask a local Ollama model the three prompts and save its responses.
     parser = argparse.ArgumentParser(
         description="Run the three Ollama exercise prompts locally."
     )
@@ -27,19 +27,21 @@ def main() -> None:
         )
 
     RESULTS.mkdir(exist_ok=True)
-    with (RESULTS / "exercise_2.txt").open("w", encoding="utf-8") as log:
+    output = RESULTS / "exercise_2.txt"
+
+    with output.open("w") as log:
         for kind, prompt in PROMPTS.items():
             header = (
                 f"\n=== {kind} ===\nModel: {args.model}\nPrompt: {prompt}\nResponse:"
             )
             print(header, flush=True)
             print(header, file=log, flush=True)
+
+            # run it in terminal
             if run_logged(["ollama", "run", args.model, prompt], log) != 0:
                 sys.exit(
                     "Ollama failed. Check that its service is running and the model is available."
                 )
-
-    print("\nTake a screenshot and review the responses for your written comparison.")
 
 
 if __name__ == "__main__":
